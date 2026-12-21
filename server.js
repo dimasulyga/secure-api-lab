@@ -4,6 +4,13 @@ const { users, documents, employees } = require('./data');
 const app = express();
 const PORT = 3000;
 
+const loggingMiddleware = (req, res, next) => {
+  const timestamp = new Date().toISOString();
+  console.log(`[${timestamp}] ${req.method} ${req.url}`);
+  next();
+};
+
+app.use(loggingMiddleware);
 app.use(express.json());
 
 const authMiddleware = (req, res, next) => {
@@ -37,7 +44,7 @@ app.get('/documents', authMiddleware, (req, res) => {
 app.post('/documents', authMiddleware, (req, res) => {
   const { title, content } = req.body || {};
   if (!title || !content) {
-    return res.status(400).json({ message: 'Потрібно заповнити поля title і content' });
+    return res.status(400).json({ message: 'Bad Request. Fields title and content are required.' });
   }
   const newDocument = { id: Date.now(), title, content };
   documents.push(newDocument);
@@ -48,7 +55,7 @@ app.delete('/documents/:id', authMiddleware, (req, res) => {
   const id = parseInt(req.params.id);
   const index = documents.findIndex((d) => d.id === id);
   if (index === -1) {
-    return res.status(404).json({ message: 'Документ не знайдено' });
+    return res.status(404).json({ message: 'Document not found.' });
   }
   documents.splice(index, 1);
   res.status(204).send();
