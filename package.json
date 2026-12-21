@@ -1,0 +1,19 @@
+{
+  "name": "secure-api-lab",
+  "version": "1.0.0",
+  "description": "Навчальний REST API на Express з автентифікацією, ролями і логуванням запитів",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "rest-api",
+    "middleware"
+  ],
+  "author": "Dmytro Suliha",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
