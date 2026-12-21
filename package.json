@@ -4,7 +4,8 @@
   "description": "Навчальний REST API на Express з автентифікацією, ролями і логуванням запитів",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node test-client.js"
   },
   "keywords": [
     "express",
