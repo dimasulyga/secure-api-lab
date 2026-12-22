@@ -66,35 +66,42 @@ npm test         # node test-client.js
 
 ### 2. Postman
 
-Колекція лежить у `postman/secure-api-lab.postman_collection.json`, її можна імпортувати в
-Postman (File, Import). У колекції змінні `baseUrl`, `userLogin`, `adminLogin`, `password` і
-`createdId` (запит 4 зберігає id нового документа, запит 7 його видаляє). Кожен запит має
-тест на очікуваний статус.
+Перевірено всі сценарії з завдання:
 
-| № | Запит | Користувач | Очікуваний статус |
+| № | Запит | Користувач | Статус |
 |---|---|---|---|
-| 1 | GET /documents | без заголовків | 401 |
-| 2 | GET /documents | user1 з неправильним паролем | 401 |
-| 3 | GET /documents | user1 | 200 |
-| 4 | POST /documents | user1, повне тіло | 201 |
-| 5 | POST /documents | user1, без `content` | 400 |
-| 6 | DELETE /documents/9999 | user1 | 404 |
-| 7 | DELETE /documents/{{createdId}} | user1 | 204 |
-| 8 | GET /employees | user1 | 403 |
-| 9 | GET /employees | admin1 | 200 |
+| 1 | GET /documents | без заголовків | 401 Unauthorized |
+| 2 | GET /employees | user1 | 403 Forbidden |
+| 3 | GET /documents | user1 | 200 OK |
+| 4 | GET /employees | admin1 | 200 OK |
+| 5 | POST /documents | user1, повне тіло | 201 Created |
+| 6 | POST /documents | user1, без `title` | 400 Bad Request |
+| 7 | DELETE /documents/1 | admin1 | 204 No Content |
+| 8 | GET /non-existent | admin1 | 404 Not Found |
 
-Колекцію запущено з командного рядка через Newman (консольний запускач колекцій Postman),
-усі 9 запитів і 11 перевірок пройшли:
+![1. Без автентифікації, 401](docs/screenshots/postman/1_documents_401.png)
+![2. Роль user, 403](docs/screenshots/postman/2_employees_403.png)
+![3. Список документів, 200](docs/screenshots/postman/3_documents_200.png)
+![4. Список працівників для admin, 200](docs/screenshots/postman/4_employees_200.png)
+![5. Створення документа, 201](docs/screenshots/postman/5_post_201.png)
+![6. Немає title, 400](docs/screenshots/postman/6_post_400.png)
+![7. Видалення документа, 204](docs/screenshots/postman/7_delete_204.png)
+![8. Неіснуючий маршрут, 404](docs/screenshots/postman/8_nonexistent_404.png)
+
+Колекція лежить у `postman/secure-api-lab.postman_collection.json`, її можна імпортувати в
+Postman (File, Import). Крім сценаріїв з таблиці, у ній є запити з неправильним паролем (401)
+і видалення документа, якого немає (404). Змінні колекції: `baseUrl`, `userLogin`,
+`adminLogin`, `password` і `createdId` (запит 6 зберігає id нового документа, запит 9 його
+видаляє). Кожен запит має тест на очікуваний статус.
+
+Колекцію запущено і з командного рядка через Newman (консольний запускач колекцій Postman),
+усі 10 запитів і 12 перевірок пройшли:
 
 ```bash
 npx newman run postman/secure-api-lab.postman_collection.json
 ```
 
 ![Запуск колекції Postman через Newman](docs/screenshots/03_newman.png)
-
-Ті самі запити через `curl`, щоб було видно тіло кожної відповіді:
-
-![Відповіді з кодами 401, 200, 400, 201, 404, 204, 403](docs/screenshots/06_curl_statuses.png)
 
 ### 3. Node.js скрипт
 
@@ -114,6 +121,8 @@ npx newman run postman/secure-api-lab.postman_collection.json
 4. `feat: Implement request logging middleware`
 5. `feat: Complete final testing of the API`
 6. `docs: add README with endpoints and test screenshots`
+7. `test: cover all scenarios from the task`
+8. `docs: add Postman screenshots`
 
 ## Структура
 
