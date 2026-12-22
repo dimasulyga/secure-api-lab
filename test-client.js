@@ -8,7 +8,7 @@ async function check(name, request, expectedStatus) {
   const ok = res.status === expectedStatus;
   const text = await res.text();
   console.log(`${ok ? 'PASS' : 'FAIL'} ${name}: очікували ${expectedStatus}, отримали ${res.status}`);
-  if (text) console.log('     ', text.slice(0, 120));
+  if (text) console.log('     ', text.replace(/\s+/g, ' ').slice(0, 120));
   return ok;
 }
 
@@ -18,6 +18,10 @@ async function runTests() {
 
   results.push(
     await check('GET /documents без автентифікації', () => fetch(`${BASE_URL}/documents`), 401),
+  );
+
+  results.push(
+    await check('GET /documents від user1', () => fetch(`${BASE_URL}/documents`, { headers: userHeaders }), 200),
   );
 
   results.push(
@@ -35,6 +39,19 @@ async function runTests() {
 
   results.push(
     await check(
+      'POST /documents без title',
+      () =>
+        fetch(`${BASE_URL}/documents`, {
+          method: 'POST',
+          headers: { ...userHeaders, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content: 'Документ без назви' }),
+        }),
+      400,
+    ),
+  );
+
+  results.push(
+    await check(
       'GET /employees від user1 (не адмін)',
       () => fetch(`${BASE_URL}/employees`, { headers: userHeaders }),
       403,
@@ -46,6 +63,14 @@ async function runTests() {
       'GET /employees від admin1',
       () => fetch(`${BASE_URL}/employees`, { headers: adminHeaders }),
       200,
+    ),
+  );
+
+  results.push(
+    await check(
+      'GET /non-existent від admin1',
+      () => fetch(`${BASE_URL}/non-existent`, { headers: adminHeaders }),
+      404,
     ),
   );
 

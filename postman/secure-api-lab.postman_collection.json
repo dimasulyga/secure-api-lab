@@ -114,7 +114,83 @@
       }
     },
     {
-      "name": "4. POST /documents від user1 (201)",
+      "name": "4. GET /employees від user1 (403)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Статус 403', function () {",
+              "  pm.response.to.have.status(403);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-login",
+            "value": "{{userLogin}}"
+          },
+          {
+            "key": "x-password",
+            "value": "{{password}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/employees",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "employees"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. GET /employees від admin1 (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Статус 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-login",
+            "value": "{{adminLogin}}"
+          },
+          {
+            "key": "x-password",
+            "value": "{{password}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/employees",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "employees"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. POST /documents від user1 (201)",
       "event": [
         {
           "listen": "test",
@@ -170,7 +246,7 @@
       }
     },
     {
-      "name": "5. POST /documents без content (400)",
+      "name": "7. POST /documents без title (400)",
       "event": [
         {
           "listen": "test",
@@ -211,7 +287,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"title\": \"Без вмісту\"\n}",
+          "raw": "{\n  \"content\": \"Документ без назви\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -221,7 +297,7 @@
       }
     },
     {
-      "name": "6. DELETE /documents/9999 (404)",
+      "name": "8. DELETE /documents/9999 (404)",
       "event": [
         {
           "listen": "test",
@@ -260,7 +336,7 @@
       }
     },
     {
-      "name": "7. DELETE /documents/{{createdId}} (204)",
+      "name": "9. DELETE /documents/{{createdId}} від admin1 (204)",
       "event": [
         {
           "listen": "test",
@@ -279,7 +355,7 @@
         "header": [
           {
             "key": "x-login",
-            "value": "{{userLogin}}"
+            "value": "{{adminLogin}}"
           },
           {
             "key": "x-password",
@@ -299,53 +375,15 @@
       }
     },
     {
-      "name": "8. GET /employees від user1 (403)",
+      "name": "10. GET /non-existent від admin1 (404)",
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('Статус 403', function () {",
-              "  pm.response.to.have.status(403);",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "x-login",
-            "value": "{{userLogin}}"
-          },
-          {
-            "key": "x-password",
-            "value": "{{password}}"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/employees",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "employees"
-          ]
-        }
-      }
-    },
-    {
-      "name": "9. GET /employees від admin1 (200)",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Статус 200', function () {",
-              "  pm.response.to.have.status(200);",
+              "pm.test('Статус 404', function () {",
+              "  pm.response.to.have.status(404);",
               "});"
             ]
           }
@@ -364,12 +402,12 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/employees",
+          "raw": "{{baseUrl}}/non-existent",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
-            "employees"
+            "non-existent"
           ]
         }
       }
